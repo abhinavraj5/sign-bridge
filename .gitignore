@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Next.js build output
+.next/
+out/
+
+# Local environment and secrets
+.env
+.env.local
+.env.*.local
+
+# Temporary data, caches, logs and browser automation
+.sign-data-cache/
+.playwright-mcp/
+*.log
+npm-debug.log*
+
+# TypeScript build metadata
+*.tsbuildinfo
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+
