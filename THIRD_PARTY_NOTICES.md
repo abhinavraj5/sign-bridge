@@ -81,3 +81,18 @@ notice bundle that covers MIT, BSD, ISC, Apache-2.0, MPL-2.0 and LGPL packages.
 Keep and review `public/models/SIGN-DATA.md`,
 `public/models/ATTRIBUTION.md`, `public/mediapipe/SIGNER-MODELS.md`,
 and the provenance JSON files before redistribution or commercial use.
+
+## Release review
+
+Before publishing a release:
+
+- Confirm bundled datasets, model weights, avatar assets and MediaPipe assets
+  still have documented sources and applicable attribution.
+- Preserve upstream copyright and license notices, and include a consolidated
+  notice bundle for the dependencies in the release.
+- Do not use ISL500/ISL-DATA-derived weights commercially unless their
+  restrictions have been resolved through replacement data or written
+  permission.
+
+This checklist is not a substitute for checking the current terms of each
+source and dependency.
