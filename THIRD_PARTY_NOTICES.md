@@ -43,6 +43,10 @@ The dependency manifest and lockfile identify the installed package ecosystem.
 Applicable copyright notices and licenses remain in the package distributions.
 For a distribution release, generate or include a consolidated third-party
 notice bundle that covers MIT, BSD, ISC, Apache-2.0, MPL-2.0 and LGPL packages.
+Use `npm ls --omit=dev --all` to review the installed production dependency
+tree, then check the license and any bundled notice files for each dependency
+included in the release. Review development dependencies too if they are
+distributed.
 
 ## Dataset and model attribution
 
