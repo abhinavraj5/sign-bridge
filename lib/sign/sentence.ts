@@ -45,6 +45,10 @@ const count = (values: string[], value: string) => values.filter((entry) => entr
  * This is a safety net, not proof that the suggestion keeps the signer's meaning. */
 export function reviewSentence(raw: string, suggestion: string, keep: readonly string[] = []): string[] {
   const issues: string[] = []
+  if (!suggestion.trim()) {
+    issues.push('suggestion is empty')
+    return issues
+  }
   for (const term of keep) if (!contains(suggestion, term)) issues.push(`changes or drops the spelled word ${term}`)
   const before = numbers(raw), after = numbers(suggestion)
   for (const value of new Set(before)) if (count(after, value) < count(before, value)) issues.push(`changes or drops the number ${value}`)

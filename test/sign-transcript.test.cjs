@@ -120,6 +120,12 @@ test('sentence review flags changed names, quantities and negation instead of hi
   same(reviewSentence('I WANT WATER', 'I do not want water.'), ['adds a negation'])
 })
 
+test('sentence review rejects empty and whitespace-only suggestions', () => {
+  same(reviewSentence('HELLO', ''), ['suggestion is empty'])
+  same(reviewSentence('HELLO', '   '), ['suggestion is empty'])
+  same(reviewSentence('HELLO', '\n\t'), ['suggestion is empty'])
+  same(reviewSentence('HELLO', 'Hello.'), [])
+})
 test('sentence requests accept protected terms only from the same text', () => {
   same(sentenceRequest({ tokens: Array.from('NAME AMIT'), language: 'en-IN', keep: ['AMIT'] }).keep, ['AMIT'])
   same(sentenceRequest({ tokens: Array.from('NAME AMIT'), language: 'en-IN' }).keep, [])
