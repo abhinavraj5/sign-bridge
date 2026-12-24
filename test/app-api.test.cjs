@@ -62,3 +62,34 @@ test('text longer than the online limit is signed offline in full, never sent', 
   assert.equal(result.mode, 'offline')
   assert.equal(result.tokens.at(-1), 'WATER', 'The end of a long message is still signed')
 })
+
+// Identifies clients using the forwarded IP, real IP, or fallback.
+test('client keys use the correct IP source', () => {
+  assert.equal(
+    guard.clientKey(new Request('http://local/api', {
+      headers: { 'x-forwarded-for': ' 192.168.1.10, 10.0.0.1' },
+    })),
+    '192.168.1.10'
+  )
+
+  assert.equal(
+    guard.clientKey(new Request('http://local/api', {
+      headers: { 'x-real-ip': '192.168.1.20' },
+    })),
+    '192.168.1.20'
+  )
+
+  assert.equal(
+    guard.clientKey(new Request('http://local/api')),
+    'unknown-client'
+  )
+})
+
+// Recognizes common provider rate-limit errors.
+test('rate-limit errors are identified using status and message', () => {
+  assert.equal(guard.isRateLimitError({ status: 429 }), true)
+  assert.equal(guard.isRateLimitError(new Error('rate limit exceeded')), true)
+  assert.equal(guard.isRateLimitError(new Error('resource exhausted')), true)
+  assert.equal(guard.isRateLimitError(new Error('quota exceeded')), true)
+  assert.equal(guard.isRateLimitError(new Error('socket hang up')), false)
+})
